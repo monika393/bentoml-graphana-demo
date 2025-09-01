@@ -1,0 +1,59 @@
+groups:
+  - name: stock_research_alerts
+    rules:
+      # Service Health Alerts
+      - alert: StockResearchServiceDown
+        expr: up{job="stock-research-service"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Stock Research Service is down"
+          description: "The stock research service has been down for more than 1 minute"
+
+      - alert: StockResearchServiceHighErrorRate
+        expr: rate(stock_research_errors_total[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High error rate in Stock Research Service"
+          description: "Error rate is {{ $value }} errors per second over the last 5 minutes"
+
+      # Performance Alerts
+      - alert: StockResearchServiceHighLatency
+        expr: histogram_quantile(0.95, rate(stock_research_request_duration_seconds_bucket[5m])) > 30
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High latency in Stock Research Service"
+          description: "95th percentile latency is {{ $value }} seconds over the last 5 minutes"
+
+      - alert: StockResearchServiceHighActiveRequests
+        expr: stock_research_active_requests > 50
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High number of active requests"
+          description: "There are {{ $value }} active requests, indicating potential performance issues"
+
+      # Business Metrics Alerts
+      - alert: StockResearchServiceLowAllocationRate
+        expr: stock_research_average_allocation_rate < 50
+        for: 5m
+        labels:
+          severity: info
+        annotations:
+          summary: "Low portfolio allocation rate"
+          description: "Average allocation rate is {{ $value }}%, indicating conservative portfolio selection"
+
+      - alert: StockResearchServiceHighBudgetEfficiency
+        expr: stock_research_budget_efficiency > 95
+        for: 5m
+        labels:
+          severity: info
+        annotations:
+          summary: "High budget efficiency"
+          description: "Budget efficiency is {{ $value }}%, indicating optimal portfolio allocation" 

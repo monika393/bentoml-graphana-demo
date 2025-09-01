@@ -1,0 +1,8 @@
+bentoml 
+langgraph 
+langchain 
+yfinance 
+vaderSentiment 
+pydantic 
+numpy 
+pandas

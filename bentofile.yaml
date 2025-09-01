@@ -1,0 +1,15 @@
+service: "service:StockResearchService"
+labels:
+  project: "stock-researcher"
+include:
+  - "*.py"
+python:
+  packages:
+    - bentoml
+    - langgraph
+    - langchain
+    - yfinance
+    - vaderSentiment
+    - pydantic
+    - numpy
+    - pandas
